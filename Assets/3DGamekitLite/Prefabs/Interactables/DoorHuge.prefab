@@ -10007,6 +10007,7 @@ MonoBehaviour:
   OnStartCommand: {fileID: 0}
   OnStopCommand: {fileID: 0}
   previewPosition: 0
+  InteractableAudio: {fileID: 11400000, guid: 2c4ffbea5c63e5746912b9c118080610, type: 2}
   rigidbody: {fileID: 54648540379688030}
   start: {x: -0, y: -0, z: 0}
   end: {x: 0, y: -15.47, z: 0}

@@ -1,4 +1,8 @@
+using System;
 using UnityEngine;
+using FMODUnity;
+using FMOD.Studio;
+    
 
 namespace Gamekit3D.GameCommands
 {
@@ -28,12 +32,32 @@ namespace Gamekit3D.GameCommands
 
         protected Platform m_Platform;
         
+        private EventInstance eventInstance;
+        public InteractableAudio InteractableAudio;
+
+        private void Update()
+        {
+            //Om man klickar 1 så ska eventet hämtas
+            if (InteractableAudio != null && Input.GetKeyDown(KeyCode.Alpha0))
+            {
+                //skickar tillbaka eventet
+                eventInstance = InteractableAudio.DoorOpen(eventInstance, gameObject);
+            }
+
+            //skickar tillbaka eventet
+            if (InteractableAudio != null && Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                InteractableAudio.DoorClose(eventInstance);
+                
+            }
+        }
 
         protected override void Awake()
         {
             base.Awake();
 
             m_Platform = GetComponentInChildren<Platform>();
+            
         }
 
         public override void PerformInteraction()

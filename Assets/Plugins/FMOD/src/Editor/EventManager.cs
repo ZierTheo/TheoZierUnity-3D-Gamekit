@@ -1246,7 +1246,7 @@ namespace FMODUnity
                 }
             }
         }
-
+        
         public static EditorEventRef EventFromPath(string pathOrGuid)
         {
             EditorEventRef eventRef;

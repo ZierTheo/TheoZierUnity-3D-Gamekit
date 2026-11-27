@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractableAudio
   Scene1Event:
     Guid:
-      Data1: -1018668156
-      Data2: 1317493810
-      Data3: 1818352276
-      Data4: 1218761748
-    Path: event:/Testing
+      Data1: -885430413
+      Data2: 1121954127
+      Data3: -1446241892
+      Data4: 1867088605
+    Path: event:/Zon1
   boxDestroyEvent:
     Guid:
       Data1: -1328890509
@@ -33,3 +33,10 @@ MonoBehaviour:
       Data3: -661870698
       Data4: 1002768387
     Path: event:/KeyStinger
+  doorEvent:
+    Guid:
+      Data1: -885430413
+      Data2: 1121954127
+      Data3: -1446241892
+      Data4: 1867088605
+    Path: event:/Zon1

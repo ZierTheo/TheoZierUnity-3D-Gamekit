@@ -6,7 +6,7 @@ using FMODUnity;
 public class InteractableAudio : ScriptableObject
 {
     //Deklarerar event referenser, som routeas till FMOD Studio via string/struct path
-    [SerializeField] private EventReference Scene1Event, boxDestroyEvent, keyPickEvent;
+    [SerializeField] private EventReference Scene1Event, boxDestroyEvent, keyPickEvent, doorEvent;
 
     public void PlayScene1Event()
     
@@ -32,5 +32,44 @@ public class InteractableAudio : ScriptableObject
     {
         RuntimeManager.PlayOneShot(keyPickEvent, objTransform.position);
     }
+
+    public EventInstance DoorOpen(EventInstance eventInstance, GameObject obj)
+    {
+        //Event instance håller nu en referens till doorEvent fmod projektet
+        eventInstance = RuntimeManager.CreateInstance(doorEvent);
+        //Applicerar eventinstance till objekt i relations till rigidbody
+        RuntimeManager.AttachInstanceToGameObject(eventInstance, obj, obj.GetComponent<Rigidbody>());
+        //får ljudet att spela
+        eventInstance.start();
+        //Skickar tillbaka signal till public EventInstance, håller resultatet å skickar tillbaka
+        return eventInstance;
+
+    }
+
+
+    public void DoorClose(EventInstance eventInstance)
+        {
+            //release måste finnas för att det inte ska bli en stack överlappning
+            eventInstance.keyOff();
+            eventInstance.release();
+            
+        }
+
+    public void SetParameter(
+        EventInstance instance,
+        string parameterName,
+        float value)
+    {
+        instance.setParameterByName(parameterName, value);
+    }
+
     
-}
+    
+    
+       
+    }
+        
+    
+
+    
+
