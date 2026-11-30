@@ -2,6 +2,7 @@ using UnityEngine;
 using FMOD.Studio;
 using FMODUnity;
 
+
 [CreateAssetMenu(fileName = "InteractableAudio", menuName = "Scriptable Objects/InteractableAudio")]
 public class InteractableAudio : ScriptableObject
 {
@@ -48,27 +49,25 @@ public class InteractableAudio : ScriptableObject
 
 
     public void DoorClose(EventInstance eventInstance)
-        {
-            //release måste finnas för att det inte ska bli en stack överlappning
-            eventInstance.keyOff();
-            eventInstance.release();
-            
-        }
-
-    public void SetParameter(
-        EventInstance instance,
-        string parameterName,
-        float value)
     {
-        instance.setParameterByName(parameterName, value);
+        //release måste finnas för att det inte ska bli en stack överlappning
+        eventInstance.keyOff();
+        eventInstance.release();
+            
     }
+
+    
 
     
     
     
        
-    }
-        
+}
+
+
+
+
+
     
 
     

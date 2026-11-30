@@ -35,8 +35,8 @@ MonoBehaviour:
     Path: event:/KeyStinger
   doorEvent:
     Guid:
-      Data1: -885430413
-      Data2: 1121954127
-      Data3: -1446241892
-      Data4: 1867088605
-    Path: event:/Zon1
+      Data1: 1197651101
+      Data2: 1277941324
+      Data3: 610824581
+      Data4: -609397013
+    Path: event:/Zon5Door
