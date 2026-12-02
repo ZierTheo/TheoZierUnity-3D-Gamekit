@@ -10,6 +10,9 @@ public class WS3 : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //Kallar efter singleton, kommunicerar med annat script
+        mynumber = WS4.Instance.nummer = 100;
+        WS4.Instance.MyPublicMethod();
         //Debug.Log(mynumber);
         AddNumberToTotal(1000);
     }

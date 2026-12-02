@@ -51,6 +51,8 @@ public class AudioManager : MonoBehaviour
             ApplyParameter(songInstance, parameter.ParameterName);
             ApplyParameter(combatInstance, parameter.ParameterName);
         }
+        
+        //AudioSon.Instance.AudioOffSnapShot
 
     }
 
