@@ -42,7 +42,7 @@ public class WS4 : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        vcaVariables = RuntimeManager.GetVCA("vca:/Music");
+        vcaVariables = RuntimeManager.GetVCA("vca:/Master");
         
         //skapar nyckel å låda, hardkodad nyckel till master nu men skapa empty variable
         vcaDictionary.Add("Master", vcaVariables);

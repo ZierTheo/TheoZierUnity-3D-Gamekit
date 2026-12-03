@@ -3,13 +3,15 @@ using FMODUnity;
 using UnityEngine;
 using FMOD.Studio;
 
-
-[System.Serializable]
 public struct AudioParameter
 {
     public string ParameterName; 
     public float ParameterValue;
 }
+
+
+
+
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
@@ -18,23 +20,24 @@ public class AudioManager : MonoBehaviour
     public EventReference songRef;
     private EventInstance songInstance;
     private EventInstance combatInstance;
-    public AudioParameter[] parameters;
-
-
-
-
-    
-    
-    
-
+    public AudioParameter[] parameters; 
     private Coroutine combatCoroutine;
+    
+    
     
     //ser till så bara en instans av AudioManager finns.
     void Awake()
     {
-        if (instance == null)
+        if ((instance != null) && (instance != this))
+        {
+            Destroy(gameObject);
+        }
+        else if (instance == null || instance != this)
+
         {
             instance = this;
+            DontDestroyOnLoad(gameObject);
+
         }
     }
 
@@ -45,12 +48,14 @@ public class AudioManager : MonoBehaviour
         combatInstance = RuntimeManager.CreateInstance(combatRef);
         
         songInstance = RuntimeManager.CreateInstance(songRef);
-
+        
+        
         foreach (AudioParameter parameter in parameters)
         {
-            ApplyParameter(songInstance, parameter.ParameterName);
-            ApplyParameter(combatInstance, parameter.ParameterName);
-        }
+            AppplyParameter(songInstance, parameter.ParameterName);
+            AppplyParameter(combatInstance, parameter.ParameterName);
+        } 
+        
         
         //AudioSon.Instance.AudioOffSnapShot
 
@@ -106,27 +111,20 @@ public class AudioManager : MonoBehaviour
             songInstance.start();
         }
     }
-    
-    public float GetParameterValue(string parameterName)
-    {
-        foreach (AudioParameter parameter in parameters)
-        {
-            if (parameter.ParameterName == parameterName)
-            {
-                return parameter.ParameterValue;
-            }
-        }
 
-        return 0f;
+
+    public void ApplyParameter(string parameterName, float parameterValue)
+    {
+        songInstance.setParameterByName(parameterName, parameterValue);
+        
     }
 
-// Sends a parameter from your Inspector array to FMOD.
-    public void ApplyParameter(EventInstance audioInstance, string parameterName)
+    public void AppplyParameter(EventInstance audioInstance, string parameterName)
     {
         // Search through all parameters in the array.
         foreach (AudioParameter parameter in parameters)
         {
-            // Find the parameter with the matching name.
+            // Letar parameter namn.
             if (parameter.ParameterName == parameterName)
             {
                 // Send its name and value to the FMOD event.
@@ -140,24 +138,9 @@ public class AudioManager : MonoBehaviour
             }
         }
 
-        // Debuf för när parameter ej finns
+        // Debug för när parameter ej finns
         Debug.LogWarning("Parameter not found: " + parameterName);
     }
-    
-    
-    
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            PlaySong();
-            
-        }
-    }
-
-
-    
-  
     
 }
 
