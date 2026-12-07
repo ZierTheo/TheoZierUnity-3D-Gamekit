@@ -1,42 +1,38 @@
-using System;
-using System.Collections;
-using FMODUnity;
-using FMOD.Studio;
-using UnityEngine.Events;
 using UnityEngine;
-
-[System.Serializable]
-
+using UnityEngine.Events;
 
 public class AudioTrigger : MonoBehaviour
 {
-    [Header("ParameterChange")]
-    
-    [SerializeField] private string parameterName;
-    [SerializeField] private float[] parameterValue;
-    
-    
+    [Header("Trigger Events")]
     public UnityEvent OnTrigger;
+    public UnityEvent OnExitTrigger;
+
+    [Header("FMOD Parameters")]
+    public AudioParameter[] parameters;
 
     private void OnTriggerEnter(Collider other)
-
     {
-        if (other.tag == "Player")
+        if (other.CompareTag("Player"))
         {
+            Debug.Log("Player entered trigger");
             OnTrigger.Invoke();
-            Debug.Log("Player");
-            
-            AudioManager.instance.PlaySong();
-            
-            AudioManager.instance.ApplyParameter(parameterName, parameterValue[0]);
 
-
-
+            if (parameters != null && AudioManager.instance != null)
+            {
+                foreach (AudioParameter parameter in parameters)
+                {
+                    AudioManager.instance.ApplyParameter(parameter.ParameterName, parameter.ParameterValue);
+                }
+            }
         }
     }
-    
-  
 
-    
-    
-   }
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            OnExitTrigger.Invoke();
+        }
+    }
+}
+

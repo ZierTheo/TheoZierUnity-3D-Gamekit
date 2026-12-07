@@ -1,146 +1,155 @@
 using System.Collections;
+using System.Collections.Generic;
 using FMODUnity;
 using UnityEngine;
 using FMOD.Studio;
 
+[System.Serializable]
 public struct AudioParameter
 {
-    public string ParameterName; 
+    public string ParameterName;
     public float ParameterValue;
 }
 
-
-
+[System.Serializable]
+public struct SongTrack
+{
+    public string trackName;
+    public EventReference eventRef;
+}
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
+
+    [Header("Music Tracks")]
+    public SongTrack[] musicTracks;
+    private Dictionary<string, EventInstance> songInstances = new Dictionary<string, EventInstance>();
+    private string currentTrackName = "";
+
+    [Header("Combat Parameter")]
+    public string combatParameterName = "Combat"; // Match your FMOD Studio parameter name
+    public float combatActiveValue = 1f;
+    public float combatInactiveValue = 0f;
     private bool inCombat = false;
-    public EventReference combatRef;
-    public EventReference songRef;
-    private EventInstance songInstance;
-    private EventInstance combatInstance;
-    public AudioParameter[] parameters; 
     private Coroutine combatCoroutine;
-    
-    
-    
-    //ser till så bara en instans av AudioManager finns.
+
     void Awake()
     {
-        if ((instance != null) && (instance != this))
+        if (instance != null && instance != this)
         {
             Destroy(gameObject);
+            return;
         }
-        else if (instance == null || instance != this)
-
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-
-        }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
-   
-        
     void Start()
     {
-        combatInstance = RuntimeManager.CreateInstance(combatRef);
-        
-        songInstance = RuntimeManager.CreateInstance(songRef);
-        
-        
-        foreach (AudioParameter parameter in parameters)
+        if (musicTracks != null)
         {
-            AppplyParameter(songInstance, parameter.ParameterName);
-            AppplyParameter(combatInstance, parameter.ParameterName);
-        } 
-        
-        
-        //AudioSon.Instance.AudioOffSnapShot
-
+            foreach (SongTrack track in musicTracks)
+            {
+                if (!track.eventRef.IsNull && !string.IsNullOrEmpty(track.trackName) && !songInstances.ContainsKey(track.trackName))
+                {
+                    songInstances.Add(track.trackName, RuntimeManager.CreateInstance(track.eventRef));
+                }
+            }
+        }
     }
 
-    
-    
-    
-    
-    //Combat triggerer
+    public void PlaySong(string trackName)
+    {
+        if (!songInstances.ContainsKey(trackName))
+        {
+            Debug.LogWarning("Track not found in AudioManager: " + trackName);
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(currentTrackName) && currentTrackName != trackName)
+        {
+            StopSong(currentTrackName);
+        }
+
+        EventInstance instanceToPlay = songInstances[trackName];
+        instanceToPlay.getPlaybackState(out PLAYBACK_STATE state);
+
+        if (state != PLAYBACK_STATE.PLAYING)
+        {
+            instanceToPlay.start();
+            currentTrackName = trackName;
+            
+            // Ensure the new song starts with the current combat state
+            ApplyParameter(combatParameterName, inCombat ? combatActiveValue : combatInactiveValue);
+        }
+    }
+
+    public void StopSong(string trackName)
+    {
+        if (songInstances.TryGetValue(trackName, out EventInstance instanceToStop))
+        {
+            instanceToStop.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            if (currentTrackName == trackName)
+            {
+                currentTrackName = "";
+            }
+        }
+    }
+
+    public void StopCurrentSong()
+    {
+        if (!string.IsNullOrEmpty(currentTrackName))
+        {
+            StopSong(currentTrackName);
+        }
+    }
+
+    public void ApplyParameter(string parameterName, float parameterValue)
+    {
+        if (!string.IsNullOrEmpty(currentTrackName) && songInstances.TryGetValue(currentTrackName, out EventInstance activeSong))
+        {
+            activeSong.setParameterByName(parameterName, parameterValue);
+        }
+    }
+
     public void Combat()
     {
-        if (inCombat == false)
+        if (!inCombat)
         {
             inCombat = true;
-            combatInstance.start();
-            combatCoroutine = StartCoroutine(routine: CombatCoroutine());
-
+            ApplyParameter(combatParameterName, combatActiveValue);
         }
         
-        else
-
+        if (combatCoroutine != null)
         {
             StopCoroutine(combatCoroutine);
-            combatCoroutine = StartCoroutine(routine: CombatCoroutine());
         }
-    
-        //timer
-        
-        
+        combatCoroutine = StartCoroutine(CombatCoroutine());
     }
-    
+
     private IEnumerator CombatCoroutine()
     {
         yield return new WaitForSeconds(3f);
-        //Hard kodad till 3 sekunder, går göra modulated.
-        combatInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        ApplyParameter(combatParameterName, combatInactiveValue);
         inCombat = false;
     }
-    
+
     public void PlaySound(string soundname)
     {
         Debug.Log(soundname);
     }
-    
-    public void PlaySong()
-    {
-        // 
-        songInstance.getPlaybackState(out PLAYBACK_STATE state);
 
-        if (state != PLAYBACK_STATE.PLAYING)
+    private void OnDestroy()
+    {
+        foreach (var instance in songInstances.Values)
         {
-            songInstance.start();
-        }
-    }
-
-
-    public void ApplyParameter(string parameterName, float parameterValue)
-    {
-        songInstance.setParameterByName(parameterName, parameterValue);
-        
-    }
-
-    public void AppplyParameter(EventInstance audioInstance, string parameterName)
-    {
-        // Search through all parameters in the array.
-        foreach (AudioParameter parameter in parameters)
-        {
-            // Letar parameter namn.
-            if (parameter.ParameterName == parameterName)
+            if (instance.isValid())
             {
-                // Send its name and value to the FMOD event.
-                audioInstance.setParameterByName(
-                    parameter.ParameterName,
-                    parameter.ParameterValue
-                );
-
-                // sluta sök
-                return;
+                instance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                instance.release();
             }
         }
-
-        // Debug för när parameter ej finns
-        Debug.LogWarning("Parameter not found: " + parameterName);
     }
-    
 }
 
