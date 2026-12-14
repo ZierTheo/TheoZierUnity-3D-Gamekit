@@ -22,13 +22,13 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
 
-    [Header("Music Tracks")]
+    [Header("Musik Spår")]
     public SongTrack[] musicTracks;
     private Dictionary<string, EventInstance> songInstances = new Dictionary<string, EventInstance>();
     private string currentTrackName = "";
 
     [Header("Combat Parameter")]
-    public string combatParameterName = "Combat"; // Match your FMOD Studio parameter name
+    public string combatParameterName = "Combat"; // Hitta Parameternamn
     public float combatActiveValue = 1f;
     public float combatInactiveValue = 0f;
     private bool inCombat = false;
