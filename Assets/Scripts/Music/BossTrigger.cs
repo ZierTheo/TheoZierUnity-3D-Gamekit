@@ -5,40 +5,43 @@ public class BossTrigger : MonoBehaviour
 {
     [Header("Trigger Events")]
     public UnityEvent OnTrigger;
-    public UnityEvent OnExitTrigger;
+    
 
     [Header("FMOD Parameters")]
     public AudioParameter[] parameters;
+    
+    public float addedValue = 1f;
 
-    private void BossSignal (Collider other)
+    private int currentIndex = 0;
+    
+    
+    
+    
+    public void BossStage()
     {
-        if (other.CompareTag("Player"))
+        if (parameters != null && AudioManager.instance != null)
         {
-            Debug.Log("Player trigger");
-            OnTrigger.Invoke();
-
-            if (parameters != null && AudioManager.instance != null)
+            foreach (AudioParameter parameter in parameters)
             {
-                foreach (AudioParameter parameter in parameters)
-                {
-                    AudioManager.instance.ApplyParameter(parameter.ParameterName, parameter.ParameterValue);
-                }
+                AudioManager.instance.ApplyParameter(parameter.ParameterName, parameter.ParameterValue);
             }
         }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
+        
         {
-            OnExitTrigger.Invoke();
-        }
-    }
+            if (parameters != null && AudioManager.instance != null && currentIndex < parameters.Length)
+            {
+                parameters[currentIndex].ParameterValue += addedValue;
 
-    public void MyCoolMethod()
-    {
-        Debug.Log("MyCoolMethod");
-        //ha tom variabel låda med parameter som uppdateras
+                AudioManager.instance.ApplyParameter(
+                    parameters[currentIndex].ParameterName,
+                    parameters[currentIndex].ParameterValue);
+            }
+
+            currentIndex++;
+
+        }
+        OnTrigger?.Invoke();
+        
     }
 }
 
