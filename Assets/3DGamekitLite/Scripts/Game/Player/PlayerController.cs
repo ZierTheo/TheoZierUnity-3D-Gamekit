@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using Gamekit3D.Message;
 using System.Collections;
 using UnityEngine.XR.WSA;
@@ -651,6 +652,14 @@ namespace Gamekit3D
             m_VerticalSpeed = 0f;
             m_Respawning = true;
             m_Damageable.isInvulnerable = true;
+            AudioManager.instance.PlayDeathSound();
+            
+
+           GameObject boss = GameObject.Find("Grenadier");
+            if (boss != null)
+                boss.GetComponentInChildren<Damageable>().ResetDamage();
+            Debug.Log("Boss" + boss);
+
         }
     }
 }

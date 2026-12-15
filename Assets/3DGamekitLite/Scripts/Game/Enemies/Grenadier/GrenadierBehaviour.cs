@@ -130,11 +130,13 @@ namespace Gamekit3D
         {
             m_EnemyController.animator.SetTrigger(hashHitParam);
             m_CoreMaterial.SetColor("_Color2", Color.red);
+            
         }
 
         public void Die()
         {
             m_EnemyController.animator.SetTrigger(hashDeathParam);
+            //Kalla event 
         }
 
         public void ActivateShield()

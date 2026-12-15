@@ -1,0 +1,59 @@
+Gör ej för mycket
+
+
+Gameover Stinger : Dj Cut : chika chika aaaughh + tapestop
+
+
+Vecka 47/48 : Ha musik på alla zoner  förutom trappa + boss
+
+
+Zon 1 : Weirdo
+
+Rymdskepp = Fmod Event Emitter
+
+Lvl del 1 = grund ambians, sen riser när man går upp, låt droppar med basic trummor
+
+Nyckel 1 = stripped back
+
+Gemensamt : Ha grund melodi samt short attack trummor
+
+Lvl del 2 = Bygger upp igen med fler trummor/andra instrument, nå skrikig clanton lead perhaps, distortion!
+
+Fiende : Fmod Emitter lead, desroy när fiende dör (Gör denna senare)
+
+Nyckel 2 Fadeout
+
+
+
+
+Zon 2 : Gör sist, Grund ambians + fade mellan zoner där grund element triggras
+
+Zon 1 dörr = Lägg trigger direkt efter för zon 2
+
+Zon 3 dörr = 
+
+Zon 4 dörr = Muffled trummor
+
+Zon 5 dörr = Läskigt ljud
+
+
+Zon 3 : SpLaT!
+
+Bygger up längs med leveln
+
+
+Zon 4 : Boggatron = SlickRick Lil Ugly Mane
+
+Rund
+
+
+Zon 5 :
+
+Svår challenge = Piano Trappa, gör script som trackar Y position till parameter, kolla celeste
+
+Big boss = Fråga Sebbe hur man kopplar till health/death
+
+
+
+
+

@@ -12,7 +12,7 @@ public struct AudioParameter
 }
 
 [System.Serializable]
-public struct SongTrack
+public struct SongTrack //Struct för att inte behöva göra två separata, underlättar tillkallelse.
 {
     public string trackName;
     public EventReference eventRef;
@@ -21,19 +21,22 @@ public struct SongTrack
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
-
     [Header("Musik Spår")]
-    public SongTrack[] musicTracks;
-    private Dictionary<string, EventInstance> songInstances = new Dictionary<string, EventInstance>();
+    public SongTrack[] musicTracks; //Skapar Array vid namn musicTracks för SongTrack struct
+    private Dictionary<string, EventInstance> songInstances = new Dictionary<string, EventInstance>(); //nyckeln är stringnamnet du medger för att komma åt Eventinstasen du sätter
     private string currentTrackName = "";
 
     [Header("Combat Parameter")]
     public string combatParameterName = "Combat"; // Hitta Parameternamn
-    public float combatActiveValue = 1f;
+    public float combatActiveValue = 1f; //f = behandla som float, tolkas annars som double vilket tar extra minne
     public float combatInactiveValue = 0f;
     private bool inCombat = false;
     private Coroutine combatCoroutine;
 
+
+    [Header("Death")] 
+    public EventReference GameOver;
+    
     void Awake()
     {
         if (instance != null && instance != this)
@@ -52,6 +55,7 @@ public class AudioManager : MonoBehaviour
             foreach (SongTrack track in musicTracks)
             {
                 if (!track.eventRef.IsNull && !string.IsNullOrEmpty(track.trackName) && !songInstances.ContainsKey(track.trackName))
+                    //om track
                 {
                     songInstances.Add(track.trackName, RuntimeManager.CreateInstance(track.eventRef));
                 }
@@ -63,7 +67,7 @@ public class AudioManager : MonoBehaviour
     {
         if (!songInstances.ContainsKey(trackName))
         {
-            Debug.LogWarning("Track not found in AudioManager: " + trackName);
+            Debug.LogWarning("Track not found in AudioManager: " + trackName); //finns ej nyckel = Debug
             return;
         }
 
@@ -80,13 +84,16 @@ public class AudioManager : MonoBehaviour
             instanceToPlay.start();
             currentTrackName = trackName;
             
-            // Ensure the new song starts with the current combat state
-            ApplyParameter(combatParameterName, inCombat ? combatActiveValue : combatInactiveValue);
+            
+            ApplyParameter(combatParameterName, inCombat ? combatActiveValue : combatInactiveValue); //? : mellan rummet imellan = true, det efter = false
         }
     }
 
     public void StopSong(string trackName)
     {
+        
+        //vi vill hitta eventinstansen som har samma namn som trackName string,
+        
         if (songInstances.TryGetValue(trackName, out EventInstance instanceToStop))
         {
             instanceToStop.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
@@ -151,5 +158,39 @@ public class AudioManager : MonoBehaviour
             }
         }
     }
+
+
+    
+    
+    public void PlayDeathSound()
+    {
+        RuntimeManager.PlayOneShot(GameOver);
+        
+        GameObject boss = GameObject.Find("Grenadier");
+        Debug.Log("Boss" + boss);
+    }
+
+  
+    
+    public void ResetBossStageValue()
+    {
+        //
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }
 

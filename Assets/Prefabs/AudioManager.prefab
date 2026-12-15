@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3340763211558546005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6704154601499650965}
+  - component: {fileID: 5550899940566329504}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6704154601499650965
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3340763211558546005}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -22.5104, y: 6.54386, z: 48.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5550899940566329504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3340763211558546005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 374327314e3383b4794b3c16eb104024, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  musicTracks:
+  - trackName: Zon1
+    eventRef:
+      Guid:
+        Data1: -885430413
+        Data2: 1121954127
+        Data3: -1446241892
+        Data4: 1867088605
+      Path: event:/Zon1
+  - trackName: Zon2
+    eventRef:
+      Guid:
+        Data1: 881298981
+        Data2: 1114713326
+        Data3: -750720106
+        Data4: 1438072455
+      Path: event:/Zon 2
+  - trackName: Zon3
+    eventRef:
+      Guid:
+        Data1: -685170354
+        Data2: 1127274177
+        Data3: -95242093
+        Data4: -450997500
+      Path: event:/Zon 3
+  - trackName: Zon4
+    eventRef:
+      Guid:
+        Data1: 446716632
+        Data2: 1285096793
+        Data3: -1084380282
+        Data4: 2067828309
+      Path: event:/Zon 4
+  - trackName: Boss
+    eventRef:
+      Guid:
+        Data1: 1197651101
+        Data2: 1277941324
+        Data3: 610824581
+        Data4: -609397013
+      Path: event:/Boss
+  - trackName: GameOver
+    eventRef:
+      Guid:
+        Data1: 819012397
+        Data2: 1208445618
+        Data3: -583424591
+        Data4: 1457814920
+      Path: event:/GameOver
+  - trackName: Spawn
+    eventRef:
+      Guid:
+        Data1: -1356533020
+        Data2: 1303610353
+        Data3: -1076199288
+        Data4: 530307800
+      Path: event:/Spawn
+  combatParameterName: Combat
+  combatActiveValue: 1
+  combatInactiveValue: 0
+  GameOver:
+    Guid:
+      Data1: 819012397
+      Data2: 1208445618
+      Data3: -583424591
+      Data4: 1457814920
+    Path: event:/GameOver

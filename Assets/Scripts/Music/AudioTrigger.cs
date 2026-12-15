@@ -14,7 +14,7 @@ public class AudioTrigger : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Player entered trigger");
+            Debug.Log("Player trigger");
             OnTrigger.Invoke();
 
             if (parameters != null && AudioManager.instance != null)
