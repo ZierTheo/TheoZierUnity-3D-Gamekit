@@ -655,10 +655,15 @@ namespace Gamekit3D
             AudioManager.instance.PlayDeathSound();
             
 
-           GameObject boss = GameObject.Find("Grenadier");
-            if (boss != null)
-                boss.GetComponentInChildren<Damageable>().ResetDamage();
-            Debug.Log("Boss" + boss);
+          GameObject boss = GameObject.Find("Grenadier");
+          Debug.Log("Boss" + boss);
+          if (boss != null)
+          { 
+              boss.GetComponentInChildren<Damageable>().ResetDamage();
+              boss.GetComponentInChildren<BossTrigger>().BossStageReset(); // ? = skippas ifall orsakar crash
+              
+          }
+                
 
         }
     }

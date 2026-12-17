@@ -112,7 +112,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void ApplyParameter(string parameterName, float parameterValue)
+    public void ApplyParameter(string parameterName, float parameterValue) //Metod för att hämta parameter string/float
     {
         if (!string.IsNullOrEmpty(currentTrackName) && songInstances.TryGetValue(currentTrackName, out EventInstance activeSong))
         {
@@ -172,10 +172,7 @@ public class AudioManager : MonoBehaviour
 
   
     
-    public void ResetBossStageValue()
-    {
-        //
-    }
+    
     
     
     
